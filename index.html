@@ -1,24 +1,42 @@
-html>
+<html>
 <head>
 <style>
 body{background:#111; color:white; text-align:center; font-family:sans-serif; padding:20px}
-input{padding:12px; width:80%; border-radius:20px; border:none}
-button{background:#ffcc00; padding:12px 25px; border:none; border-radius:20px; font-weight:bold; margin-top:10px}
-img{width:90%; max-width:500px; margin-top:20px; border-radius:15px}
+input,select{padding:12px; width:85%; border-radius:20px; border:none; margin:5px}
+button{background:#ffcc00; padding:12px 25px; border:none; border-radius:20px; font-weight:bold; margin:5px}
+img{width:90%; max-width:500px; margin-top:15px; border-radius:15px}
+.vbtn{background:#00e676; color:black; display:inline-block; padding:12px 25px; border-radius:20px; font-weight:bold; text-decoration:none; margin-top:10px}
 </style>
 </head>
 <body>
-<h1>🤖 Mera AI Image Generator</h1>
+<h1>🤖 Mera AI Studio</h1>
 <p>Kuch bhi likho, AI Photo bana dega!</p>
 <input id="prompt" placeholder="Jaise: Ek sher bike chala raha hai...">
+<br>
+<select id="style">
+<option value="">Real Photo Style</option>
+<option value="cartoon style,">Cartoon Style</option>
+<option value="3d pixar style,">3D Pixar Style</option>
+<option value="anime style,">Anime Style</option>
+</select>
 <br>
 <button onclick="banavo()">Generate Karo ✨</button>
 <br>
 <img id="photo">
+<br>
+<button onclick="downloadKaro()">📥 Download Photo</button>
+<br><br>
+<a class="vbtn" href="https://hailuoai.video" target="_blank">🎬 Free AI Video Banao - Click Karo</a>
 <script>
 function banavo(){
-let p = document.getElementById('prompt').value;
-document.getElementById('photo').src = "https://image.pollinations.ai/prompt/" + p;
+let p = document.getElementById('style').value + document.getElementById('prompt').value;
+document.getElementById('photo').src = "https://image.pollinations.ai/prompt/" + encodeURIComponent(p) + "?seed=" + Math.floor(Math.random()*100000);
+}
+function downloadKaro(){
+let link = document.createElement('a');
+link.href = document.getElementById('photo').src;
+link.download = 'meri-ai-photo.jpg';
+link.click();
 }
 </script>
 </body>
