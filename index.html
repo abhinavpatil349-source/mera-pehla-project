@@ -1,43 +1,37 @@
 <html>
-<head>
+<head><meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{background:#111; color:white; text-align:center; font-family:sans-serif; padding:20px}
-input,select{padding:12px; width:85%; border-radius:20px; border:none; margin:5px}
-button{background:#ffcc00; padding:12px 25px; border:none; border-radius:20px; font-weight:bold; margin:5px}
-img{width:90%; max-width:500px; margin-top:15px; border-radius:15px}
-.vbtn{background:#00e676; color:black; display:inline-block; padding:12px 25px; border-radius:20px; font-weight:bold; text-decoration:none; margin-top:10px}
+body{background:#0f0f0f; color:white; text-align:center; font-family:sans-serif; padding:15px}
+.card{background:#1e1e1e; padding:15px; border-radius:15px; margin:10px 0}
+input{padding:12px; width:90%; border-radius:20px; border:none}
+button{background:#ffcc00; padding:10px 20px; border:none; border-radius:20px; font-weight:bold}
+a{display:block; background:#00e676; color:black; padding:12px; border-radius:20px; font-weight:bold; text-decoration:none; margin:8px 0}
+.a2{background:#ff4081; color:white}
+.a3{background:#40c4ff; color:black}
+.a4{background:#b388ff; color:black}
 </style>
 </head>
 <body>
-<h1>🤖 Mera AI Studio</h1>
-<p>Kuch bhi likho, AI Photo bana dega!</p>
-<input id="prompt" placeholder="Jaise: Ek sher bike chala raha hai...">
-<br>
-<select id="style">
-<option value="">Real Photo Style</option>
-<option value="cartoon style,">Cartoon Style</option>
-<option value="3d pixar style,">3D Pixar Style</option>
-<option value="anime style,">Anime Style</option>
-</select>
-<br>
-<button onclick="banavo()">Generate Karo ✨</button>
-<br>
-<img id="photo">
-<br>
-<button onclick="downloadKaro()">📥 Download Photo</button>
-<br><br>
-<a class="vbtn" href="https://hailuoai.video" target="_blank">🎬 Free AI Video Banao - Click Karo</a>
-<script>
-function banavo(){
-let p = document.getElementById('style').value + document.getElementById('prompt').value;
-document.getElementById('photo').src = "https://image.pollinations.ai/prompt/" + encodeURIComponent(p) + "?seed=" + Math.floor(Math.random()*100000);
-}
-function downloadKaro(){
-let link = document.createElement('a');
-link.href = document.getElementById('photo').src;
-link.download = 'meri-ai-photo.jpg';
-link.click();
-}
-</script>
+<h1>🎬 Mera Unlimited Video Hub</h1>
+<p>1. Pehle yaha Prompt likho, Copy karo</p>
+<input id="p" placeholder="Jaise: Sher bike chala raha hai, Mumbai me...">
+<br><br><button onclick="navigator.clipboard.writeText(document.getElementById('p').value); alert('Prompt Copy Ho Gaya!')">📋 Prompt Copy Karo</button>
+
+<div class="card">
+<h3>🔥 Aaj ke Free Tools - Ek khatam to Dusra try karo</h3>
+<a href="https://klingai.com" target="_blank">1. Kling AI - Roz 6 Free Video</a>
+<a class="a2" href="https://lumalabs.ai/dream-machine" target="_blank">2. Luma AI - Roz Free Video</a>
+<a class="a3" href="https://hailuoai.video" target="_blank">3. Hailuo AI - Free Trial</a>
+<a class="a4" href="https://pika.art" target="_blank">4. Pika AI - Free Video</a>
+<a href="https://app.runwayml.com" target="_blank">5. Runway - Free Credits</a>
+<a class="a2" href="https://vidspark.ai" target="_blank">6. VidSpark - Free Video</a>
+</div>
+
+<div class="card">
+<h3>💡 Unlimited Trick</h3>
+<p>1 Gmail = 6 Video. 3 Gmail banao = 18 Video Roz!<br>Har Tool me alag Gmail se Login karo.</p>
+</div>
+
+<p><a href="https://abhinavpatil349-source.github.io/mera-pehla-project/" style="background:#333; color:white">⬅️ Wapas AI Photo Studio Pe Jao</a></p>
 </body>
 </html>
